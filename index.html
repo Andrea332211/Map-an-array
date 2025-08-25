@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <p>Multiply every element in the array with 10:</p>
+    <p id="product_value"></p>
+
+    <!-- Buttons -->
+    <button onclick="sortAscending()">Sort Ascending</button>
+    <button onclick="sortDescending()">Sort Descending</button>
+
+    <script>
+        var numbers = [28, 6, 19, 95];
+
+        // Function to multiply by 10
+        function myFunction(num) {
+            return num * 10;
+        }
+
+        // Map numbers
+        var newarray = numbers.map(myFunction);
+        document.getElementById("product_value").innerHTML = newarray;
+
+        // Function for Ascending order
+        function sortAscending() {
+            var ascArray = [...newarray].sort(function (a, b) { return a - b; });
+            document.getElementById("product_value").innerHTML = ascArray;
+        }
+
+        // Function for Descending order
+        function sortDescending() {
+            var descArray = [...newarray].sort(function (a, b) { return b - a; });
+            document.getElementById("product_value").innerHTML = descArray;
+        }
+    </script>
+</body>
+
+</html>
